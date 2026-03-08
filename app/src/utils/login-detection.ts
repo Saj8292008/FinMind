@@ -74,3 +74,16 @@ export function checkUnusualLogin(
     return false;
   }
 }
+
+// Tiny utility to clear login history for a user. Useful for tests and manual resets.
+export function clearLoginHistory(userId: number): void {
+  try {
+    if (typeof window === 'undefined' || !('localStorage' in window)) {
+      return;
+    }
+    const key = getKey(userId);
+    localStorage.removeItem(key);
+  } catch {
+    // Swallow errors in test/debug contexts
+  }
+}

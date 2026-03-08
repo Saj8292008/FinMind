@@ -1,4 +1,4 @@
-import { checkUnusualLogin } from "../utils/login-detection";
+import { checkUnusualLogin, clearLoginHistory } from "../utils/login-detection";
 
 describe("checkUnusualLogin", () => {
   beforeEach(() => {
@@ -72,5 +72,15 @@ describe("checkUnusualLogin", () => {
     const hist = JSON.parse(raw!);
     expect(hist.length).toBe(1);
     expect(hist[0].userAgent).toBe('LegacyUA');
+  });
+
+  test("clearLoginHistory removes stored history", () => {
+    // Create some history first
+    checkUnusualLogin(5, { userAgent: 'UA', ip: '1.2.3.4' });
+    const key = 'finmind_login_history_5';
+    expect(localStorage.getItem(key)).not.toBeNull();
+    // Now clear using the utility
+    clearLoginHistory(5);
+    expect(localStorage.getItem(key)).toBeNull();
   });
 });
